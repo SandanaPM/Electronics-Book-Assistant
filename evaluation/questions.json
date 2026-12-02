@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is Ohm's law and how are voltage, current and resistance related?",
+    "document": "Fiore_DC_Electrical_Circuit_Analysis.pdf",
+    "page": 1
+  },
+  {
+    "question": "How is electrical power calculated in a resistor?",
+    "document": "Fiore_DC_Electrical_Circuit_Analysis.pdf",
+    "page": 1
+  },
+  {
+    "question": "Explain Kirchhoff's current law.",
+    "document": "Fiore_DC_Electrical_Circuit_Analysis.pdf",
+    "page": 1
+  },
+  {
+    "question": "Explain Kirchhoff's voltage law.",
+    "document": "Fiore_DC_Electrical_Circuit_Analysis.pdf",
+    "page": 1
+  },
+  {
+    "question": "What is the purpose of a voltage divider circuit?",
+    "document": "Fiore_DC_Electrical_Circuit_Analysis.pdf",
+    "page": 1
+  },
+  {
+    "question": "What is a semiconductor and how does doping affect conductivity?",
+    "document": "Fiore_Semiconductor_Devices.pdf",
+    "page": 1
+  },
+  {
+    "question": "What is a PN junction diode?",
+    "document": "Fiore_Semiconductor_Devices.pdf",
+    "page": 1
+  },
+  {
+    "question": "Explain forward bias and reverse bias of a diode.",
+    "document": "Fiore_Semiconductor_Devices.pdf",
+    "page": 1
+  },
+  {
+    "question": "What is the depletion region in a PN junction?",
+    "document": "Fiore_Semiconductor_Devices.pdf",
+    "page": 1
+  },
+  {
+    "question": "What is the relationship between diode current and voltage?",
+    "document": "Fiore_Semiconductor_Devices.pdf",
+    "page": 1
+  }
+]

@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+data/books/*.pdf
+data/index/
+.streamlit/secrets.toml
+.DS_Store
