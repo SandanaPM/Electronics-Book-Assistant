@@ -1,4 +1,4 @@
-# EDIO Electronics Book Assistant
+# Electronics Book Assistant
 
 ### AI-Powered Textbook Question Answering with Hybrid Retrieval-Augmented Generation
 
