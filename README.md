@@ -1,9 +1,10 @@
 # EDIO Electronics Book Assistant
+
 ### AI-Powered Textbook Question Answering with Hybrid Retrieval-Augmented Generation
 
-An intelligent electronics learning assistant that combines **Retrieval-Augmented Generation (RAG), semantic search, keyword-based retrieval, and neural reranking** to deliver accurate, context-aware answers from electronics textbooks.
+An intelligent electronics learning assistant that combines **Retrieval-Augmented Generation (RAG), semantic search, keyword-based retrieval, and neural reranking** to retrieve relevant information from electronics textbooks.
 
-The system enables students and learners to explore complex electronics concepts, retrieve relevant textbook passages, verify answers using document-page references, and perform numerical calculations through an integrated calculator.
+The system enables students and learners to explore electronics concepts, retrieve relevant textbook passages, verify information using document-page references, and perform numerical calculations through an integrated calculator.
 
 ---
 
@@ -29,46 +30,52 @@ The system enables students and learners to explore complex electronics concepts
 
 Traditional textbook-based learning often requires students to search through hundreds of pages to locate relevant explanations, formulas, and technical concepts.
 
-The EDIO Electronics Book Assistant addresses this problem through an AI-powered question-answering system that retrieves relevant information from electronics textbooks and presents it in an accessible conversational format.
+The EDIO Electronics Book Assistant addresses this problem through a textbook-based question-answering system.
 
-Unlike conventional keyword-based search systems, the application uses a hybrid retrieval pipeline that combines semantic similarity and lexical relevance, followed by neural reranking.
+Unlike conventional keyword-based search systems, the application combines semantic similarity and lexical relevance, followed by neural reranking.
 
 The system is designed to:
 
 - Understand natural-language electronics questions.
 - Retrieve relevant textbook passages.
-- Generate context-grounded explanations.
-- Provide document and PDF-page references.
+- Generate context-grounded explanations when AI generation is available.
+- Display supporting textbook passages and PDF-page references.
 - Support numerical expression evaluation.
 - Compare baseline and improved information retrieval performance.
 
 ## Key Features
 
 ### 1. Intelligent Textbook Question Answering
+
 - Natural-language question answering.
 - Retrieval-Augmented Generation architecture.
 - Context-aware responses based on textbook content.
-- Source passages displayed alongside generated answers.
+- Source passages displayed alongside answers.
+- Evidence-based fallback when AI answer generation is unavailable.
 
 ### 2. Hybrid Information Retrieval
+
 - Dense vector search using sentence embeddings.
 - BM25 keyword-based retrieval.
 - Reciprocal Rank Fusion (RRF).
 - Cross-encoder-based neural reranking.
-- Optimized top-5 passage selection.
+- Top-5 passage selection.
 
 ### 3. Source Verification
+
 - Page-aware PDF extraction.
 - Document-level source identification.
 - PDF-page references for retrieved passages.
 - Expandable source evidence.
 
 ### 4. Numerical Calculator
+
 - Mathematical expression evaluation using SymPy.
 - Support for arithmetic operations.
-- Numeric result calculation and verification.
+- Numeric result calculation.
 
 ### 5. Retrieval Evaluation
+
 - Baseline vector-search evaluation.
 - Improved hybrid-search evaluation.
 - Top-5 retrieval hit-rate measurement.
@@ -143,8 +150,7 @@ Sentence Transformers converts text chunks into dense numerical embeddings.
 
 **4. Hybrid Retrieval**
 
-The system combines two retrieval approaches:
-
+The system combines:
 - Dense vector retrieval for semantic similarity.
 - BM25 retrieval for keyword relevance.
 
@@ -158,11 +164,13 @@ A cross-encoder evaluates candidate passages against the original query and rank
 
 **7. Answer Generation**
 
-The selected passages are supplied as context to the language model, which generates an answer with source references.
+Selected passages are supplied as context to the language model when OpenAI API access is available.
+
+If AI generation is unavailable, the application displays retrieved textbook evidence instead.
 
 **8. User Interface**
 
-Streamlit displays the generated response, retrieved passages, document information, and numerical calculator.
+Streamlit displays answers, retrieved passages, document information, and the numerical calculator.
 
 ---
 
@@ -170,35 +178,38 @@ Streamlit displays the generated response, retrieved passages, document informat
 
 ```text
 EDIO_Book_Assistant/
-│
-├── app.py
-│
-├── src/
-│   ├── __init__.py
-│   ├── rag.py
-│   └── calculator.py
-│
-├── scripts/
-│   └── evaluate.py
-│
-├── evaluation/
-│   └── questions.json
-│
-├── data/
-│   ├── books/
-│   │   └── PUT_TEXTBOOK_PDFS_HERE.txt
-│   └── index/
-│       └── Generated locally
-│
-├── docs/
-│   ├── DEMO_SCRIPT.md
-│   └── SUBMISSION_CHECKLIST.md
-│
-├── .env.example
-├── .gitignore
-├── requirements.txt
-└── README.md
+|
+|-- app.py
+|
+|-- src/
+|   |-- __init__.py
+|   |-- rag.py
+|   |-- calculator.py
+|
+|-- scripts/
+|   |-- evaluate.py
+|
+|-- evaluation/
+|   |-- questions.json
+|
+|-- data/
+|   |-- books/
+|   |   |-- PUT_TEXTBOOK_PDFS_HERE.txt
+|   |
+|   |-- index/
+|       |-- Generated locally
+|
+|-- docs/
+|   |-- DEMO_SCRIPT.md
+|   |-- SUBMISSION_CHECKLIST.md
+|
+|-- .env.example
+|-- .gitignore
+|-- requirements.txt
+|-- README.md
 ```
+
+**Note:** Textbook PDFs and generated indexes are stored locally and are excluded from the public repository.
 
 ---
 
@@ -208,10 +219,10 @@ EDIO_Book_Assistant/
 
 Install the following:
 
-- Python 3.10 or later (Python 3.11 recommended).
+- Python 3.10 or later.
 - Git.
 - Visual Studio Code or another Python IDE.
-- OpenAI API key for generated answers.
+- Optional: OpenAI API key with available API credits for AI-generated answers.
 
 ### Step 1: Clone the Repository
 
@@ -230,7 +241,7 @@ cd EDIO-Electronics-Book-Assistant
 **Windows:**
 
 ```powershell
-py -3.11 -m venv .venv
+py -m venv .venv
 ```
 
 Activate the environment:
@@ -243,9 +254,6 @@ Activate the environment:
 
 ```bash
 python3 -m venv .venv
-```
-
-```bash
 source .venv/bin/activate
 ```
 
@@ -277,34 +285,33 @@ The application expects:
 
 ```text
 data/books/
-├── Fiore_DC_Electrical_Circuit_Analysis.pdf
-└── Fiore_Semiconductor_Devices.pdf
+|-- Fiore_DC_Electrical_Circuit_Analysis.pdf
+|-- Fiore_Semiconductor_Devices.pdf
 ```
 
-**Important:** Textbook PDFs are not included in this repository. Keep the source documents local and do not upload copyrighted textbooks to GitHub.
+**Important:** Textbook PDFs are not included in this repository. Obtain the documents through authorized sources. Do not upload copyrighted textbooks to GitHub.
 
-### Step 5: Configure the OpenAI API
+### Step 5: Configure OpenAI API (Optional)
 
-Set the API key as an environment variable.
+An OpenAI API key is optional for textbook retrieval.
+
+For AI-generated explanations, configure an API key with available API credits.
 
 **Windows PowerShell:**
 
 ```powershell
 $env:OPENAI_API_KEY="YOUR_API_KEY"
-```
-
-Set the model:
-
-```powershell
 $env:OPENAI_MODEL="gpt-4o-mini"
 ```
 
 Never commit API keys or other credentials to the repository.
 
+**Offline mode:** Without an available OpenAI API key or when API generation is unavailable, the application can still retrieve relevant textbook passages and display source evidence. AI-generated explanations require a functioning OpenAI API account with available credits.
+
 ### Step 6: Launch the Application
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 The application will open in your default browser.
@@ -317,12 +324,12 @@ After launching the application:
 
 1. Open the Streamlit interface.
 2. Navigate to the sidebar.
-3. Select **Build / refresh index**.
+3. Select **Build / refresh index** if the textbook index has not been generated.
 4. Wait for PDF extraction, embedding generation, and indexing to finish.
 5. Navigate to the Book Chat tab.
 6. Enter an electronics-related question.
-7. Review the generated answer.
-8. Expand retrieved sources to inspect the supporting textbook passages.
+7. Review the answer or retrieved textbook evidence.
+8. Expand retrieved sources to inspect supporting passages.
 
 The first indexing operation downloads the required embedding and reranking models.
 
@@ -345,7 +352,7 @@ The improved retrieval pipeline combines:
 1. Dense vector retrieval.
 2. BM25 lexical retrieval.
 3. Reciprocal Rank Fusion.
-4. Candidate selection.
+4. Candidate passage selection.
 5. Cross-encoder reranking.
 6. Top-5 relevant passage selection.
 
@@ -394,13 +401,15 @@ A retrieval is counted as a hit when the expected supporting document and exact 
 Formula:
 
 \[
-HitRate@5 = \frac{\text{Number of queries with a relevant result in top 5}}{\text{Total number of queries}} \times 100
+HitRate@5 =
+\frac{\text{Number of queries with a relevant result in top 5}}
+{\text{Total number of queries}} \times 100
 \]
 
 ### Results
 
 | Retrieval Configuration | Top-5 Hit Rate |
-|---|---:|
+|---|---|
 | Baseline: Dense Vector Search | Pending evaluation |
 | Improved: Hybrid Search + Reranking | Pending evaluation |
 
@@ -410,7 +419,7 @@ The evaluation script generates:
 evaluation/results.csv
 ```
 
-This file contains the retrieved pages and individual query results.
+This file contains retrieved pages and individual query results.
 
 **Note:** Actual performance measurements must be obtained by running the evaluation against the supplied textbooks. Expected document and page labels must be manually verified before reporting final results. No performance improvement is assumed without experimental evidence.
 
@@ -451,9 +460,9 @@ The project follows basic security and repository hygiene practices.
 - API credentials are stored in environment variables.
 - `.env` files are excluded through `.gitignore`.
 - Generated document indexes remain local.
-- No API keys should be embedded in application source code.
+- No API keys are embedded in application source code.
 
-Users should ensure that textbook documents are used and hosted only in accordance with their applicable copyright and licensing permissions.
+Users should ensure that textbook documents are used and hosted only in accordance with applicable copyright and licensing permissions.
 
 ---
 
@@ -467,8 +476,8 @@ The application can be deployed using Streamlit Community Cloud or another compa
 2. Connect the GitHub repository to the hosting platform.
 3. Configure the application entry point as `app.py`.
 4. Install dependencies using `requirements.txt`.
-5. Configure `OPENAI_API_KEY` through the hosting platform's secret management.
-6. Provide the textbook documents through an authorized, private deployment mechanism.
+5. Configure `OPENAI_API_KEY` through the hosting platform's secret management if AI-generated answers are required.
+6. Provide textbook documents through an authorized, private deployment mechanism.
 7. Test the deployed application and its retrieval functionality.
 
 **Deployment consideration:** The repository intentionally excludes textbook PDFs. A deployment must therefore provide authorized access to the documents separately. Do not make copyrighted textbooks publicly accessible simply to enable hosting.
@@ -510,4 +519,4 @@ The modular architecture also supports future improvements in document processin
 
 ## License
 
-Add an appropriate open-source license before distributing the project. Ensure that any third-party models, libraries, and textbook materials are used according to their respective licenses and permissions.
+Add an appropriate open-source license before distributing the project. Ensure that third-party models, libraries, and textbook materials are used according to their respective licenses and permissions.
