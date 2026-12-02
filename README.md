@@ -1,153 +1,513 @@
 # EDIO Electronics Book Assistant
-**AI & Research Internship Challenge · EDIO Labs / SVCE**
+### AI-Powered Textbook Question Answering with Hybrid Retrieval-Augmented Generation
 
-A citation-first retrieval-augmented assistant for diploma and B.E. electronics students. Ask questions against the James M. Fiore textbooks, inspect the retrieved PDF-page evidence, and evaluate retrieval quality. A SymPy calculator supports checked numeric expression evaluation.
+An intelligent electronics learning assistant that combines **Retrieval-Augmented Generation (RAG), semantic search, keyword-based retrieval, and neural reranking** to deliver accurate, context-aware answers from electronics textbooks.
 
-> **Privacy and copyright:** The textbook PDFs are intentionally excluded from this repository. Obtain/use the PDFs supplied for the challenge and keep them only in the local `data/books/` folder. Do not upload them to GitHub or any public hosting service.
+The system enables students and learners to explore complex electronics concepts, retrieve relevant textbook passages, verify answers using document-page references, and perform numerical calculations through an integrated calculator.
 
-## Features
-- Page-aware PDF extraction and overlapping text chunking with document/page metadata.
-- **Baseline:** dense vector retrieval using normalized sentence embeddings.
-- **Improved retrieval:** dense vector + BM25 candidate retrieval, reciprocal-rank fusion, then cross-encoder reranking (15 candidates → best 5).
-- Grounded answers with document title and PDF-page citations when `OPENAI_API_KEY` is configured; low-evidence fallback instruction is included in the system prompt.
-- SymPy numerical expression calculator.
-- Repeatable top-5 retrieval evaluation using a shared labelled question set.
+---
 
-## Architecture
+## Table of Contents
+
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Running the Application](#running-the-application)
+- [Retrieval Methodology](#retrieval-methodology)
+- [Performance Evaluation](#performance-evaluation)
+- [Numerical Calculator](#numerical-calculator)
+- [Security and Data Privacy](#security-and-data-privacy)
+- [Deployment](#deployment)
+- [Limitations and Future Enhancements](#limitations-and-future-enhancements)
+
+---
+
+## Overview
+
+Traditional textbook-based learning often requires students to search through hundreds of pages to locate relevant explanations, formulas, and technical concepts.
+
+The EDIO Electronics Book Assistant addresses this problem through an AI-powered question-answering system that retrieves relevant information from electronics textbooks and presents it in an accessible conversational format.
+
+Unlike conventional keyword-based search systems, the application uses a hybrid retrieval pipeline that combines semantic similarity and lexical relevance, followed by neural reranking.
+
+The system is designed to:
+
+- Understand natural-language electronics questions.
+- Retrieve relevant textbook passages.
+- Generate context-grounded explanations.
+- Provide document and PDF-page references.
+- Support numerical expression evaluation.
+- Compare baseline and improved information retrieval performance.
+
+## Key Features
+
+### 1. Intelligent Textbook Question Answering
+- Natural-language question answering.
+- Retrieval-Augmented Generation architecture.
+- Context-aware responses based on textbook content.
+- Source passages displayed alongside generated answers.
+
+### 2. Hybrid Information Retrieval
+- Dense vector search using sentence embeddings.
+- BM25 keyword-based retrieval.
+- Reciprocal Rank Fusion (RRF).
+- Cross-encoder-based neural reranking.
+- Optimized top-5 passage selection.
+
+### 3. Source Verification
+- Page-aware PDF extraction.
+- Document-level source identification.
+- PDF-page references for retrieved passages.
+- Expandable source evidence.
+
+### 4. Numerical Calculator
+- Mathematical expression evaluation using SymPy.
+- Support for arithmetic operations.
+- Numeric result calculation and verification.
+
+### 5. Retrieval Evaluation
+- Baseline vector-search evaluation.
+- Improved hybrid-search evaluation.
+- Top-5 retrieval hit-rate measurement.
+- Per-question evaluation results exported to CSV.
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend | Streamlit |
+| PDF Processing | PyMuPDF |
+| Embedding Model | Sentence Transformers |
+| Vector Retrieval | NumPy |
+| Keyword Retrieval | BM25 |
+| Rank Fusion | Reciprocal Rank Fusion |
+| Neural Reranking | Cross-Encoder |
+| Language Model Integration | OpenAI API |
+| Numerical Computation | SymPy |
+| Data Storage | JSON, NumPy |
+| Version Control | Git and GitHub |
+
+---
+
+## System Architecture
+
+The application follows a modular Retrieval-Augmented Generation architecture.
 
 ```mermaid
 flowchart TD
-    A[Fiore textbook PDFs<br/>local only] --> B[PyMuPDF extraction]
-    B --> C[Page-aware chunking<br/>document + page metadata]
-    C --> D[Sentence Transformer embeddings]
-    C --> E[BM25 lexical index]
-    D --> F[Vector retrieval]
-    E --> G[BM25 retrieval]
-    F --> H[Reciprocal-rank fusion]
-    G --> H
-    H --> I[Top 15 candidates]
-    I --> J[Cross-encoder reranker]
-    J --> K[Best 5 passages]
-    K --> L[LLM answer + page citations]
-    L --> M[Streamlit chat + sources panel]
-    N[User numeric expression] --> O[SymPy calculator]
-    O --> M
+    A["Electronics Textbook PDFs"] --> B["PDF Text Extraction"]
+    B --> C["Page-Aware Text Chunking"]
+    C --> D["Metadata Storage"]
+    C --> E["Sentence Transformer Embeddings"]
+    C --> F["BM25 Index"]
+
+    E --> G["Dense Vector Retrieval"]
+    F --> H["Keyword Retrieval"]
+
+    G --> I["Reciprocal Rank Fusion"]
+    H --> I
+
+    I --> J["Candidate Passage Selection"]
+    J --> K["Cross-Encoder Reranking"]
+    K --> L["Top-5 Relevant Passages"]
+
+    L --> M["Context Construction"]
+    M --> N["LLM Answer Generation"]
+    N --> O["Grounded Answer with Citations"]
+
+    O --> P["Streamlit User Interface"]
+
+    Q["User Numerical Expression"] --> R["SymPy Calculator"]
+    R --> P
 ```
 
-## Repository layout
+### Architecture Workflow
+
+**1. Document Processing**
+
+The system extracts text from PDF textbooks using PyMuPDF while preserving document and page information.
+
+**2. Text Chunking**
+
+Extracted text is divided into overlapping chunks to maintain contextual continuity.
+
+**3. Embedding Generation**
+
+Sentence Transformers converts text chunks into dense numerical embeddings.
+
+**4. Hybrid Retrieval**
+
+The system combines two retrieval approaches:
+
+- Dense vector retrieval for semantic similarity.
+- BM25 retrieval for keyword relevance.
+
+**5. Rank Fusion**
+
+Reciprocal Rank Fusion combines the rankings from both retrieval methods.
+
+**6. Neural Reranking**
+
+A cross-encoder evaluates candidate passages against the original query and ranks them by relevance.
+
+**7. Answer Generation**
+
+The selected passages are supplied as context to the language model, which generates an answer with source references.
+
+**8. User Interface**
+
+Streamlit displays the generated response, retrieved passages, document information, and numerical calculator.
+
+---
+
+## Project Structure
 
 ```text
 EDIO_Book_Assistant/
+│
 ├── app.py
+│
 ├── src/
 │   ├── __init__.py
 │   ├── rag.py
 │   └── calculator.py
+│
 ├── scripts/
 │   └── evaluate.py
+│
 ├── evaluation/
 │   └── questions.json
+│
 ├── data/
-│   └── books/                 # local PDFs; ignored by Git
+│   ├── books/
+│   │   └── PUT_TEXTBOOK_PDFS_HERE.txt
+│   └── index/
+│       └── Generated locally
+│
+├── docs/
+│   ├── DEMO_SCRIPT.md
+│   └── SUBMISSION_CHECKLIST.md
+│
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Setup (Windows PowerShell)
+---
 
-1. Install **Python 3.10 or 3.11** and Git.
-2. Clone the repository and enter the folder:
-   ```powershell
-   git clone https://github.com/YOUR-USERNAME/EDIO-Book-Assistant.git
-   cd EDIO-Book-Assistant
-   ```
-3. Create and activate a virtual environment:
-   ```powershell
-   py -3.11 -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-4. Install dependencies:
-   ```powershell
-   python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-5. Copy the two challenge textbooks into `data/books/` using these filenames:
-   - `Fiore_DC_Electrical_Circuit_Analysis.pdf`
-   - `Fiore_Semiconductor_Devices.pdf`
+## Installation and Setup
 
-   **Do not run `git add` on these PDFs.** They are excluded by `.gitignore`.
-6. (Recommended for generated answers) Create `.env` from `.env.example`, add your API key, and load it in PowerShell for the current session:
-   ```powershell
-   $env:OPENAI_API_KEY="YOUR_API_KEY"
-   $env:OPENAI_MODEL="gpt-4o-mini"
-   ```
-   Never commit `.env` or expose an API key in screenshots.
-7. Launch:
-   ```powershell
-   streamlit run app.py
-   ```
-8. In the app sidebar, click **Build / refresh index**. The first run downloads the embedding and reranker models. Wait until indexing completes, then ask a question.
+### Prerequisites
 
-### macOS / Linux activation
+Install the following:
+
+- Python 3.10 or later (Python 3.11 recommended).
+- Git.
+- Visual Studio Code or another Python IDE.
+- OpenAI API key for generated answers.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/SandanaPM/EDIO-Electronics-Book-Assistant.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd EDIO-Electronics-Book-Assistant
+```
+
+### Step 2: Create a Virtual Environment
+
+**Windows:**
+
+```powershell
+py -3.11 -m venv .venv
+```
+
+Activate the environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+
 ```bash
 python3 -m venv .venv
+```
+
+```bash
 source .venv/bin/activate
+```
+
+### Step 3: Install Dependencies
+
+Upgrade pip:
+
+```bash
+python -m pip install --upgrade pip
+```
+
+Install the required packages:
+
+```bash
 pip install -r requirements.txt
+```
+
+### Step 4: Add Textbook PDFs
+
+Create the following local directory if it does not already exist:
+
+```text
+data/books/
+```
+
+Place the required textbook PDFs inside this directory.
+
+The application expects:
+
+```text
+data/books/
+├── Fiore_DC_Electrical_Circuit_Analysis.pdf
+└── Fiore_Semiconductor_Devices.pdf
+```
+
+**Important:** Textbook PDFs are not included in this repository. Keep the source documents local and do not upload copyrighted textbooks to GitHub.
+
+### Step 5: Configure the OpenAI API
+
+Set the API key as an environment variable.
+
+**Windows PowerShell:**
+
+```powershell
+$env:OPENAI_API_KEY="YOUR_API_KEY"
+```
+
+Set the model:
+
+```powershell
+$env:OPENAI_MODEL="gpt-4o-mini"
+```
+
+Never commit API keys or other credentials to the repository.
+
+### Step 6: Launch the Application
+
+```bash
 streamlit run app.py
 ```
 
-## Evaluation: baseline vs improved
+The application will open in your default browser.
 
-Run after indexing:
-```powershell
+---
+
+## Running the Application
+
+After launching the application:
+
+1. Open the Streamlit interface.
+2. Navigate to the sidebar.
+3. Select **Build / refresh index**.
+4. Wait for PDF extraction, embedding generation, and indexing to finish.
+5. Navigate to the Book Chat tab.
+6. Enter an electronics-related question.
+7. Review the generated answer.
+8. Expand retrieved sources to inspect the supporting textbook passages.
+
+The first indexing operation downloads the required embedding and reranking models.
+
+---
+
+## Retrieval Methodology
+
+The system implements two retrieval configurations.
+
+### Baseline: Dense Vector Retrieval
+
+The baseline retrieves text chunks using cosine similarity between normalized sentence embeddings.
+
+This approach identifies semantically similar passages even when the query and textbook use different wording.
+
+### Improved: Hybrid Retrieval with Neural Reranking
+
+The improved retrieval pipeline combines:
+
+1. Dense vector retrieval.
+2. BM25 lexical retrieval.
+3. Reciprocal Rank Fusion.
+4. Candidate selection.
+5. Cross-encoder reranking.
+6. Top-5 relevant passage selection.
+
+The improved pipeline is designed to capture both semantic meaning and exact technical terminology.
+
+### Retrieval Comparison
+
+| Component | Baseline | Improved |
+|---|---|---|
+| Semantic Search | Yes | Yes |
+| BM25 Retrieval | No | Yes |
+| Rank Fusion | No | Yes |
+| Cross-Encoder Reranking | No | Yes |
+| Final Results | Top 5 | Top 5 |
+
+---
+
+## Performance Evaluation
+
+The application includes an evaluation framework to compare baseline and improved retrieval performance.
+
+### Evaluation Dataset
+
+The evaluation dataset is maintained in:
+
+```text
+evaluation/questions.json
+```
+
+It contains questions with expected supporting document and PDF-page labels.
+
+### Evaluation Command
+
+After building the document index, execute:
+
+```bash
 python -m scripts.evaluate
 ```
-The script evaluates the **same 10 questions** with:
-- Vector-only baseline (top 5 dense-vector results).
-- Improved hybrid retrieval (vector + BM25 → reciprocal-rank fusion → rerank → top 5).
 
-A hit means the labelled supporting document **and exact PDF page** appears in the first five retrieved chunks. It writes per-question results to `evaluation/results.csv` and prints top-5 hit rates.
+### Evaluation Metric
 
-| Retrieval method | Top-5 hit rate |
+**Top-5 Retrieval Hit Rate**
+
+A retrieval is counted as a hit when the expected supporting document and exact PDF page appear among the first five retrieved chunks.
+
+Formula:
+
+\[
+HitRate@5 = \frac{\text{Number of queries with a relevant result in top 5}}{\text{Total number of queries}} \times 100
+\]
+
+### Results
+
+| Retrieval Configuration | Top-5 Hit Rate |
 |---|---:|
-| Vector-only baseline | **Run evaluation to populate** |
-| Hybrid + reranker | **Run evaluation to populate** |
+| Baseline: Dense Vector Search | Pending evaluation |
+| Improved: Hybrid Search + Reranking | Pending evaluation |
 
-**Important:** Do not claim a measured percentage until you run the evaluation against the exact challenge PDFs and inspect the labelled expected pages. The starter labels in `evaluation/questions.json` point to PDF page 1 as an initial smoke-test set; improve/verify each expected page against the actual extracted textbook PDF before treating the scores as final. Commit the completed results table and `evaluation/results.csv` after validation. This keeps the comparison reproducible and honest.
+The evaluation script generates:
 
-## Numerical calculator
-The Calculator tab evaluates numeric expressions with SymPy (for example `(12 - 5) / 2`). It does not independently infer textbook formulas: obtain the formula from a cited textbook passage, enter the numeric expression, and verify units and assumptions.
+```text
+evaluation/results.csv
+```
 
-## Deployment and reviewer access
-- Deploy the app to Streamlit Community Cloud (or another approved host) from this GitHub repository.
-- Set `OPENAI_API_KEY` in the host's **Secrets** settings, not in source code.
-- The deployment must have access to the two challenge PDFs through an approved private mechanism. Do not commit copyrighted PDFs to make deployment work. If the hosting environment cannot securely access them, provide a reviewer-approved access method or run the app locally during the demo.
-- Test the public app URL in a signed-out/private browser window.
-- Test the GitHub repository URL in a signed-out/private browser window.
-- Put both working URLs in the challenge submission form. Grant EDIO reviewers access if either destination is private.
+This file contains the retrieved pages and individual query results.
 
-## Demo checklist
-1. Show the running app and ask one question about DC circuit analysis.
-2. Show the generated answer and its textbook title + PDF-page citations.
-3. Expand the source panel and verify the passage matches the cited page.
-4. Ask a semiconductor-device question and verify its source.
-5. Demonstrate a numeric expression in the Calculator tab.
-6. Show the evaluation command/output and the baseline vs improved results.
-7. Confirm both reviewer links open without requesting your personal login.
+**Note:** Actual performance measurements must be obtained by running the evaluation against the supplied textbooks. Expected document and page labels must be manually verified before reporting final results. No performance improvement is assumed without experimental evidence.
 
-## Limitations and next improvements
-- The starter evaluation labels require manual verification against the actual PDF pagination.
-- Scanned/image-only PDF pages may require OCR; this starter extracts selectable text.
-- The calculator evaluates expressions, not full circuit netlists or symbolic circuit systems.
-- Add circuit-image understanding, multilingual support, component lookup, and quiz generation only after the core citation/retrieval workflow is stable.
+---
 
-## Submission checklist
-- [ ] GitHub repository is accessible to EDIO reviewers.
-- [ ] Live demo link opens for EDIO reviewers.
-- [ ] Two original applicants are listed correctly (solo or team); one submission per team.
-- [ ] Submission is made using the Google account invited to the form.
-- [ ] README setup, architecture and measured evaluation results are complete.
-- [ ] Short demo video is accessible.
-- [ ] Textbook PDFs, API keys, `.env`, and generated private index files are not committed.
+## Numerical Calculator
+
+The application includes a numerical calculator powered by SymPy.
+
+It evaluates numeric mathematical expressions independently of the textbook retrieval pipeline.
+
+Example:
+
+```text
+Input: (12 - 5) / 2
+
+Output: 3.50000000000
+```
+
+Supported operations include:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+- Exponentiation
+- Parentheses
+
+The calculator evaluates expressions; it does not independently derive circuit equations or verify physical units.
+
+---
+
+## Security and Data Privacy
+
+The project follows basic security and repository hygiene practices.
+
+- Textbook PDFs are excluded from Git tracking.
+- API credentials are stored in environment variables.
+- `.env` files are excluded through `.gitignore`.
+- Generated document indexes remain local.
+- No API keys should be embedded in application source code.
+
+Users should ensure that textbook documents are used and hosted only in accordance with their applicable copyright and licensing permissions.
+
+---
+
+## Deployment
+
+The application can be deployed using Streamlit Community Cloud or another compatible hosting platform.
+
+### Deployment Requirements
+
+1. Push the application source code to GitHub.
+2. Connect the GitHub repository to the hosting platform.
+3. Configure the application entry point as `app.py`.
+4. Install dependencies using `requirements.txt`.
+5. Configure `OPENAI_API_KEY` through the hosting platform's secret management.
+6. Provide the textbook documents through an authorized, private deployment mechanism.
+7. Test the deployed application and its retrieval functionality.
+
+**Deployment consideration:** The repository intentionally excludes textbook PDFs. A deployment must therefore provide authorized access to the documents separately. Do not make copyrighted textbooks publicly accessible simply to enable hosting.
+
+---
+
+## Limitations and Future Enhancements
+
+### Current Limitations
+
+- Text extraction currently focuses on selectable PDF text.
+- Scanned documents may require OCR processing.
+- Retrieval quality depends on document quality, chunking, and evaluation labels.
+- The calculator supports numeric expressions rather than complete circuit simulation.
+- Generated answers depend on the availability of the configured language model.
+
+### Future Enhancements
+
+- OCR support for scanned electronics textbooks.
+- Circuit diagram and schematic understanding.
+- Multilingual question answering.
+- Advanced circuit analysis and simulation.
+- Personalized quizzes and practice questions.
+- Conversation history and learning progress tracking.
+- Expanded evaluation datasets and retrieval metrics.
+- Improved citation validation and answer-confidence assessment.
+
+---
+
+## Conclusion
+
+The EDIO Electronics Book Assistant demonstrates how modern information retrieval and generative AI techniques can improve access to technical educational material.
+
+By integrating semantic search, lexical retrieval, neural reranking, document-aware citations, and numerical computation, the system provides a structured foundation for intelligent textbook-based learning.
+
+The modular architecture also supports future improvements in document processing, retrieval accuracy, and educational functionality.
+
+---
+
+## License
+
+Add an appropriate open-source license before distributing the project. Ensure that any third-party models, libraries, and textbook materials are used according to their respective licenses and permissions.
