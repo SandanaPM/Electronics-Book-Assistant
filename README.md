@@ -1,4 +1,4 @@
-# EDIO Electronics Book Assistant
+# Electronics Book Assistant
 
 ### AI-Powered Textbook Question Answering with Hybrid Retrieval-Augmented Generation
 
@@ -23,6 +23,7 @@ The system enables students and learners to explore electronics concepts, retrie
 - [Security and Data Privacy](#security-and-data-privacy)
 - [Deployment](#deployment)
 - [Limitations and Future Enhancements](#limitations-and-future-enhancements)
+- [License and Copyright](#license-and-copyright)
 
 ---
 
@@ -30,7 +31,7 @@ The system enables students and learners to explore electronics concepts, retrie
 
 Traditional textbook-based learning often requires students to search through hundreds of pages to locate relevant explanations, formulas, and technical concepts.
 
-The EDIO Electronics Book Assistant addresses this problem through a textbook-based question-answering system.
+The Electronics Book Assistant addresses this problem through a textbook-based question-answering system.
 
 Unlike conventional keyword-based search systems, the application combines semantic similarity and lexical relevance, followed by neural reranking.
 
@@ -177,47 +178,43 @@ Streamlit displays answers, retrieved passages, document information, and the nu
 ## Project Structure
 
 ```text
-EDIO_Book_Assistant/
-|
-|-- app.py
-|
-|-- src/
-|   |-- __init__.py
-|   |-- rag.py
-|   |-- calculator.py
-|
-|-- scripts/
-|   |-- evaluate.py
-|
-|-- evaluation/
-|   |-- questions.json
-|
-|-- data/
-|   |-- books/
-|   |   |-- PUT_TEXTBOOK_PDFS_HERE.txt
-|   |
-|   |-- index/
-|       |-- Generated locally
-|
-|-- docs/
-|   |-- DEMO_SCRIPT.md
-|   |-- SUBMISSION_CHECKLIST.md
-|
-|-- .env.example
-|-- .gitignore
-|-- requirements.txt
-|-- README.md
+Electronics-Book-Assistant/
+│
+├── app.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── .gitattributes
+│
+├── src/
+│   ├── __init__.py
+│   ├── rag.py
+│   └── calculator.py
+│
+├── scripts/
+│   └── evaluate.py
+│
+├── evaluation/
+│   └── questions.json
+│
+├── docs/
+│   ├── DEMO_SCRIPT.md
+│   └── SUBMISSION_CHECKLIST.md
+│
+├── data/
+│   └── books/
+│       └── PUT_TEXTBOOK_PDFS_HERE.txt
+│
+└── README.md
 ```
 
-**Note:** Textbook PDFs and generated indexes are stored locally and are excluded from the public repository.
+**Note:** Textbook PDFs and generated indexes are stored locally and excluded from version control.
 
 ---
 
 ## Installation and Setup
 
 ### Prerequisites
-
-Install the following:
 
 - Python 3.10 or later.
 - Git.
@@ -227,13 +224,13 @@ Install the following:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/SandanaPM/EDIO-Electronics-Book-Assistant.git
+git clone https://github.com/SandanaPM/Electronics-Book-Assistant.git
 ```
 
 Navigate into the project directory:
 
 ```bash
-cd EDIO-Electronics-Book-Assistant
+cd Electronics-Book-Assistant
 ```
 
 ### Step 2: Create a Virtual Environment
@@ -279,14 +276,12 @@ Create the following local directory if it does not already exist:
 data/books/
 ```
 
-Place the required textbook PDFs inside this directory.
-
-The application expects:
+Place the required textbook PDFs inside this directory:
 
 ```text
 data/books/
-|-- Fiore_DC_Electrical_Circuit_Analysis.pdf
-|-- Fiore_Semiconductor_Devices.pdf
+├── Fiore_DC_Electrical_Circuit_Analysis.pdf
+└── Fiore_Semiconductor_Devices.pdf
 ```
 
 **Important:** Textbook PDFs are not included in this repository. Obtain the documents through authorized sources. Do not upload copyrighted textbooks to GitHub.
@@ -306,7 +301,7 @@ $env:OPENAI_MODEL="gpt-4o-mini"
 
 Never commit API keys or other credentials to the repository.
 
-**Offline mode:** Without an available OpenAI API key or when API generation is unavailable, the application can still retrieve relevant textbook passages and display source evidence. AI-generated explanations require a functioning OpenAI API account with available credits.
+**Offline retrieval:** Without an available OpenAI API key, or when AI generation is unavailable, the application can still retrieve relevant textbook passages and display source evidence. AI-generated explanations require a functioning OpenAI API account with available credits.
 
 ### Step 6: Launch the Application
 
@@ -431,11 +426,10 @@ The application includes a numerical calculator powered by SymPy.
 
 It evaluates numeric mathematical expressions independently of the textbook retrieval pipeline.
 
-Example:
+**Example:**
 
 ```text
-Input: (12 - 5) / 2
-
+Input:  (12 - 5) / 2
 Output: 3.50000000000
 ```
 
@@ -509,7 +503,7 @@ The application can be deployed using Streamlit Community Cloud or another compa
 
 ## Conclusion
 
-The EDIO Electronics Book Assistant demonstrates how modern information retrieval and generative AI techniques can improve access to technical educational material.
+The Electronics Book Assistant demonstrates how modern information retrieval and generative AI techniques can improve access to technical educational material.
 
 By integrating semantic search, lexical retrieval, neural reranking, document-aware citations, and numerical computation, the system provides a structured foundation for intelligent textbook-based learning.
 
@@ -517,6 +511,12 @@ The modular architecture also supports future improvements in document processin
 
 ---
 
-## License
+## License and Copyright
 
-Add an appropriate open-source license before distributing the project. Ensure that third-party models, libraries, and textbook materials are used according to their respective licenses and permissions.
+No open-source license has been applied to this repository. All rights are reserved.
+
+The source code is publicly available for viewing. Public availability does not automatically grant permission to copy, modify, distribute, or commercially use the code.
+
+Textbook content remains the property of its respective copyright holders. Textbook PDFs are not included in this repository and must not be redistributed without appropriate permission.
+
+Third-party libraries, models, and dependencies remain subject to their respective licenses and terms.
